@@ -8,8 +8,8 @@ public class EnemyMovement : MonoBehaviour
 
     private NavMeshAgent navMeshAgent;
 
-    private enum State { Lejos, Cerca }
-    private State estado = State.Lejos;
+    private enum Estado { Lejos, Cerca }
+    private Estado estado = Estado.Lejos;
 
     void Start()
     {
@@ -22,14 +22,14 @@ public class EnemyMovement : MonoBehaviour
 
         float distancia = Vector3.Distance(transform.position, player.position);
 
-        State nuevoEstado;
+        Estado nuevoEstado;
         if (distancia <= rangoCerca)
         {
-            nuevoEstado = State.Cerca;
+            nuevoEstado = Estado.Cerca;
         }
         else
         {
-            nuevoEstado = State.Lejos;
+            nuevoEstado = Estado.Lejos;
         }
 
         if (nuevoEstado != estado)
