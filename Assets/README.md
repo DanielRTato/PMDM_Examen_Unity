@@ -1,5 +1,6 @@
 # Examen Unity
 
+Autor: Daniel Rodríguez Tato
 
 ## A) Detección de contacto entre Player y Enemy
 
@@ -46,11 +47,11 @@ Yo en este ejercicio estoy usando OnCollisionEnter y OnCollisionExit ya que ambo
 ## B) El enemy persigue al Player y tiene estados
 
 Para conseguir que el enemigo persiga al Player creé el script EnemyMovement y se lo añadí al enemy.
-Con NavMeshAgent sigó la posición del player y enum Estado gestiona los dos estados(Cerca, Lejos).
+Con NavMeshAgent sigue la posición del player y enum Estado gestiona los dos estados (Cerca, Lejos).
 
-Dentro del método Update se calcula cada frame la distancia entre el Player y el Enemy. SI es menor a rangoCerca(5)
-cambia el estado a Cerca, si no el estado es Lejos. RangoCerca es la variable privada
-que creé para determinar cuando cuento que el enemigo está cerca.
+Dentro del método Update se calcula cada frame la distancia entre el Player y el Enemy. Si es menor a rangoCerca (5)
+cambia el estado a Cerca, si no el estado es Lejos. rangoCerca es la variable privada
+que creé para determinar cuándo considero que el enemigo está cerca.
 
 
 ```csharp
@@ -80,10 +81,10 @@ void Update()
     }
 }
 ```
-------
+---
 
 ### Otros ajustes
-- El suelo(Ground) es un plano que tiene un NavMesh dandole a Bake, para que el NavMeshAgent del enemigo puedo carlcular la ruta al Player.
+- El suelo (Ground) es un plano que tiene un NavMesh dándole a Bake, para que el NavMeshAgent del enemigo pueda calcular la ruta al Player.
 - El Enemy tiene un componente NavMeshAgent
 - Al Enemy le asigno el transform del Player 
 - El enemy tiene un tag "Enemy" para saber cuando está en contacto con el y no con otra cosa.
